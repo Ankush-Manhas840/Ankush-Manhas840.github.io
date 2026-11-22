@@ -173,8 +173,21 @@ nav { top: 34px !important; }
 
 <section id="work"><div class="wrap">
   <div class="eyebrow">Selected work</div>
-  <h2>Three projects, one in progress. Each one taught me where results lie.</h2>
+  <h2>Contract work and four projects. Each one taught me where results lie.</h2>
   <p class="sub">Every project starts with a weak baseline, breaks the score apart to find where it fails, and writes down what the model cannot do.</p>
+
+  <!-- handshake -->
+  <article class="project reveal">
+    <div class="ptop"><span class="tag live">● Done · Contract, Oct-Nov 2026</span><span class="tag">FEniCSx</span><span class="tag">Astropy</span><span class="tag">RDKit</span><span class="tag">SciPy</span><span class="tag">Docker</span></div>
+    <h3>AI Evaluation Tasks, Handshake AI</h3>
+    <p class="desc">I built three expert-level tasks that test frontier AI coding agents. In each one, an agent gets an old scientific Python program (chemistry, mechanical engineering, astrophysics) and has to repair it so it passes 10 hidden test cases it never sees. For every task I wrote the reference solution, a seeded data generator, a sandboxed verifier and the Docker images, working with coding agents in the loop.</p>
+    <div class="grid2">
+      <div class="box"><h4>Proved the shortcuts fail</h4><p>On every hidden case I ran <b>5 other valid methods</b> and <b>9+ shortcut strategies</b>. Sound methods pass; every shortcut misses whole cases.</p></div>
+      <div class="box"><h4>Read how the model won</h4><p>When the model solved a draft, I downloaded its programs, re-ran them on the hidden data and patched single lines to measure what each difficulty lever was worth.</p></div>
+      <div class="box"><h4>Tolerances set from data</h4><p>Each tolerance band came from the measured noise and the spread between valid methods. My reference solution's worst error was <b>0.27 to 0.34</b> of a band.</p></div>
+      <div class="box"><h4>Reproducible end to end</h4><p>Seeded generators rebuild every test case, SHA-256 manifests check them, and the verifier runs the agent's code as an unprivileged user with <b>no network</b>.</p></div>
+    </div>
+  </article>
 
   <!-- fraud -->
   <article class="project feature reveal">

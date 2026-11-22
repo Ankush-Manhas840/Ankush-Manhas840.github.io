@@ -293,7 +293,29 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 </div>
 
 <section class="sec" id="work">
-  <div class="h rv"><h2>Work</h2><i></i><span class="mono">Four projects</span></div>
+  <div class="h rv"><h2>Work</h2><i></i><span class="mono">Experience and four projects</span></div>
+
+  <article class="card rv">
+    <span class="num" aria-hidden="true">00</span>
+    <div class="c-main">
+      <span class="status mono"><i></i>Done · Contract, Oct-Nov 2026</span>
+      <h3>AI evaluation tasks, Handshake AI</h3>
+      <p>I built three expert-level tasks that test frontier AI coding agents. In each one, an agent gets an old scientific Python program (chemistry, mechanical engineering, astrophysics) and has to repair it so it passes 10 hidden test cases it never sees. For every task I wrote the reference solution, a seeded data generator, a sandboxed verifier and the Docker images, working with coding agents in the loop.</p>
+      <div class="tech"><span>Python</span><span>NumPy</span><span>SciPy</span><span>FEniCSx</span><span>Astropy</span><span>RDKit</span><span>Docker</span><span>GitHub Actions</span></div>
+    </div>
+    <div class="c-side">
+      <div class="bar"><div class="l"><span>Tasks through full review</span><b>3 / 3</b></div><div class="t"><i style="--w:100%"></i></div></div>
+      <div class="bar"><div class="l"><span>Hidden test cases per task</span><b>10</b></div><div class="t"><i style="--w:100%"></i></div></div>
+      <div class="bar dull"><div class="l"><span>Frontier model solves, final runs</span><b>0 / 2</b></div><div class="t"><i style="--w:.5%"></i></div></div>
+      <p class="cap">Each task had to stay unsolved by a frontier coding model while a careful expert could still solve it.</p>
+    </div>
+    <div class="finds">
+      <div class="fd"><span class="mono">Finding 01</span><h4>Proved the shortcuts fail</h4><p>On every hidden case I ran <b>5 other valid methods</b> and <b>9+ shortcut strategies</b>. Sound methods pass; every shortcut misses whole cases.</p></div>
+      <div class="fd"><span class="mono">Finding 02</span><h4>Read how the model won</h4><p>When the model solved a draft, I downloaded its programs, re-ran them on the hidden data and patched single lines to measure what each difficulty lever was worth.</p></div>
+      <div class="fd"><span class="mono">Finding 03</span><h4>Tolerances set from data</h4><p>Each tolerance band came from the measured noise and the spread between valid methods. My reference solution's worst error was <b>0.27 to 0.34</b> of a band.</p></div>
+      <div class="fd"><span class="mono">Finding 04</span><h4>Reproducible end to end</h4><p>Seeded generators rebuild every test case, SHA-256 manifests check them, and the verifier runs the agent's code as an unprivileged user with <b>no network</b>.</p></div>
+    </div>
+  </article>
 
   <article class="card rv">
     <span class="num" aria-hidden="true">01</span>

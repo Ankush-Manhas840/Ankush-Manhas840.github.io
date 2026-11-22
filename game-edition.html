@@ -552,6 +552,33 @@ nav { top: 34px !important; }
   <h2 class="reveal">Three deployed. One on the hunt.<br><span>Debugged to the row.</span></h2>
 
   <article class="mission reveal">
+    <div class="wm" aria-hidden="true">評価</div>
+    <div class="m-head">
+      <div class="m-num">Mission 00 <span class="live-dot">● Done · Contract, Oct-Nov 2026</span></div>
+      <h3>AI Evaluation Tasks, Handshake AI</h3>
+      <div class="jp-sub">AI評価タスク</div>
+      <p>I built three expert-level tasks that test frontier AI coding agents. In each one, an agent gets an old scientific Python program (chemistry, mechanical engineering, astrophysics) and has to repair it so it passes 10 hidden test cases it never sees. For every task I wrote the reference solution, a seeded data generator, a sandboxed verifier and the Docker images, working with coding agents in the loop.</p>
+      <div class="meta-row"><span class="pill live">● Complete</span><span class="pill">Python</span><span class="pill">NumPy</span><span class="pill">SciPy</span><span class="pill">FEniCSx</span><span class="pill">Astropy</span></div>
+    </div>
+    <div class="stats">
+      <div><b data-count="3">0</b><small>tasks through full review</small></div>
+      <div><b data-count="10">0</b><small>hidden test cases per task</small></div>
+      <div><b data-count="9" data-suffix="+">0</b><small>shortcut strategies proven to fail</small></div>
+      <div><b data-count="0" data-suffix=" / 2">0</b><small>frontier model solves, final runs</small></div>
+    </div>
+    <div class="m-body">
+      <div>
+        <div class="finding"><h4>Reproducible end to end</h4><p>Seeded generators rebuild every test case, SHA-256 manifests check them, and the verifier runs the agent's code as an unprivileged user with <b>no network</b>.</p></div>
+      </div>
+      <div>
+        <div class="finding"><h4>Proved the shortcuts fail</h4><p>On every hidden case I ran <b>5 other valid methods</b> and <b>9+ shortcut strategies</b>. Sound methods pass; every shortcut misses whole cases.</p></div>
+        <div class="finding"><h4>Read how the model won</h4><p>When the model solved a draft, I downloaded its programs, re-ran them on the hidden data and patched single lines to measure what each difficulty lever was worth.</p></div>
+        <div class="finding"><h4>Tolerances set from data</h4><p>Each tolerance band came from the measured noise and the spread between valid methods. My reference solution's worst error was <b>0.27 to 0.34</b> of a band.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="mission reveal">
     <div class="wm" aria-hidden="true">収穫</div>
     <div class="m-head">
       <div class="m-num">Mission 01</div>
