@@ -224,7 +224,7 @@ html.intro-lock{overflow:hidden}
   .in-name{font-size:11px}
 }
 </style>
-<script>try{var _s=sessionStorage;if(_s.getItem('am-intro')||_s.getItem('td-in')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{var _s=sessionStorage;if(_s.getItem('td-in')==='1')document.documentElement.classList.add('no-intro')}catch(e){}</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -499,13 +499,12 @@ html.intro-lock{overflow:hidden}
     } else els.forEach(function(el){el.classList.add('in')});
   }
 
-  /* luxury opening: once per visit, skippable, off for reduced motion */
+  /* luxury opening: plays on every load, skippable; skipped when arriving from the theme dial */
   var intro=document.getElementById('intro');
   if(!intro || root.classList.contains('no-intro')){
     if(intro) intro.remove();
     startReveals();
   } else {
-    try{sessionStorage.setItem('am-intro','1')}catch(e){}
     root.classList.add('intro-lock');
     var gone=false, leaving=false, timer=null;
     var finish=function(){
