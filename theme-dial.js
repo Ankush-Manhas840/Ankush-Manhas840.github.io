@@ -120,7 +120,8 @@
   try { came = sessionStorage.getItem('td-in') === '1'; sessionStorage.removeItem('td-in'); } catch (e) {}
   if (came) {
     const intro = document.getElementById('boot') || document.getElementById('intro');
-    if (intro) { intro.style.display = 'none'; intro.click(); }
+    // Neon Rain's boot screen holds its own "jack in" buttons (they start the music), so it stays
+    if (intro && !document.getElementById('jackIn')) { intro.style.display = 'none'; intro.click(); }
     if (!REDUCED) {
       wipe.style.background = cur.bg;
       wipe.style.clipPath = 'circle(150vmax at calc(100% - 45px) calc(100% - 121px))';
