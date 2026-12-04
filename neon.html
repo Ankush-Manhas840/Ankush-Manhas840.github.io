@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANKUSH MANHAS // AI/ML ENGINEER</title>
+<meta name="description" content="Ankush Manhas, AI/ML engineer. Real-time fraud detection, RAG agents and expert AI evaluation tasks.">
+<meta name="theme-color" content="#0E0E17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="booting">
+
+<canvas id="city" aria-hidden="true"></canvas>
+<div class="fx fx-glow" aria-hidden="true"></div>
+<div class="fx fx-scan" aria-hidden="true"></div>
+<div class="fx fx-vignette" aria-hidden="true"></div>
+<div class="fx fx-tear" id="tear" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="reticle" id="reticle" aria-hidden="true"><span></span></div>
+
+<!-- ============ BOOT ============ -->
+<section id="boot" aria-label="Start">
+  <div class="boot-corner tl mono">NEURAL LINK // BUILD 26.11<br>NODE: PUNJAB-IN-01</div>
+  <div class="boot-corner tr mono" id="bootClock">--:--:--</div>
+  <div class="boot-core">
+    <div class="boot-tag mono">// IDENTITY FILE</div>
+    <h1 class="boot-name glitch" data-text="ANKUSH MANHAS">ANKUSH MANHAS</h1>
+    <div class="boot-role">AI/ML ENGINEER <span class="sep">//</span> RAG <span class="sep">·</span> STREAMING ML <span class="sep">·</span> AI EVALUATION</div>
+    <pre class="boot-log mono" id="bootLog" aria-live="polite"></pre>
+    <div class="boot-actions" id="bootActions">
+      <button class="btn btn-primary cut" id="jackIn" data-sfx-hover>
+        <span class="btn-key">ENTER</span> JACK IN <small>sound on</small>
+      </button>
+      <button class="btn btn-ghost" id="silentIn" data-sfx-hover>enter without sound</button>
+    </div>
+    <p class="boot-note mono">Headphones recommended. Music and sound effects play after you enter.</p>
+  </div>
+  <div class="boot-bar"><i id="bootBar"></i></div>
+</section>
+
+<!-- ============ MAIN MENU ============ -->
+<section id="menu" aria-label="Main menu">
+  <div class="menu-col">
+    <div class="menu-logo">
+      <div class="mono menu-tag">// NEURAL LINK ESTABLISHED · AM-840</div>
+      <h1 class="menu-title glitch" data-text="ANKUSH MANHAS">ANKUSH MANHAS</h1>
+      <div class="menu-sub"><span>AI/ML ENGINEER</span><i></i><span class="mono">SELECT A FILE TO OPEN</span></div>
+    </div>
+    <ul class="menu-list" id="menuList" role="menu"></ul>
+    <div class="menu-foot mono">BUILD 26.11 · NODE PUNJAB-IN-01 · <span id="menuClock">IST --:--</span></div>
+  </div>
+  <aside class="menu-preview cut-lg" id="menuPreview" aria-live="polite"></aside>
+  <div class="menu-hints mono"><span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>ENTER</kbd> open</span><span><kbd>ESC</kbd> back to menu</span></div>
+</section>
+
+<!-- ============ HUD ============ -->
+<header class="hud" id="hud">
+  <button class="hud-menu" id="toMenu" data-sfx-hover aria-label="Main menu"><span class="burger"><i></i><i></i><i></i></span>MENU <kbd>ESC</kbd></button>
+  <a class="hud-mark" href="#profile" data-tab-link="0" data-sfx-hover>
+    <span class="mark-box">AM</span>
+    <span class="mark-text"><b>ANKUSH MANHAS</b><small class="mono">AI/ML ENGINEER · PUNJAB, IN</small></span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <span class="key-hint" aria-hidden="true">Q</span>
+    <button role="tab" class="tab" data-tab="0" aria-selected="true"  data-sfx-hover><em>01</em>PROFILE</button>
+    <button role="tab" class="tab" data-tab="1" aria-selected="false" data-sfx-hover><em>02</em>PROJECTS</button>
+    <button role="tab" class="tab" data-tab="2" aria-selected="false" data-sfx-hover><em>03</em>SKILLS</button>
+    <button role="tab" class="tab" data-tab="3" aria-selected="false" data-sfx-hover><em>04</em>EXPERIENCE</button>
+    <button role="tab" class="tab" data-tab="4" aria-selected="false" data-sfx-hover><em>05</em>CONTACT</button>
+    <span class="key-hint" aria-hidden="true">E</span>
+  </nav>
+  <div class="hud-right mono">
+    <span class="status-dot"></span> OPEN TO WORK
+    <span class="hud-clock" id="hudClock">--:--</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 01 PROFILE -->
+  <section class="panel" id="profile" role="tabpanel" data-panel="0">
+    <div class="panel-head">
+      <span class="ph-num mono">01</span>
+      <h2>PROFILE</h2>
+      <span class="ph-line"></span>
+      <span class="ph-meta mono">FILE // AM-840 · CLEARANCE: PUBLIC</span>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-main">
+        <div class="eyebrow mono">// ENGINEER WHO SHIPS AI SYSTEMS END TO END</div>
+        <h1 class="hero-name glitch" data-text="ANKUSH MANHAS">ANKUSH MANHAS</h1>
+        <div class="hero-role">
+          <span class="chip-red">AI/ML ENGINEER</span>
+          <span class="mono dim">PYTHON · LLMs · RAG · LANGCHAIN · FASTAPI · KAFKA</span>
+        </div>
+        <p class="lede">
+          Computer Science graduate (B.Tech, 2026) who builds AI systems and then <b>measures them before trusting them</b>.
+          I built a live fraud-detection pipeline over 24.4 million card transactions, I'm building a RAG agent that reads
+          Indian annual reports and cites the page, and I write expert-level tasks that test frontier AI coding agents for Handshake AI.
+        </p>
+        <p class="lede dim">
+          I work like an experimenter: I remove a feature or a dataset when the evidence says so, even a strong one.
+          On the fraud model, I took out a feature that looked useful because it cut the frauds caught in the top 1,000 alerts from 150 to 17.
+        </p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary cut" data-go="1" data-sfx-hover>VIEW PROJECTS <span class="arrow">→</span></button>
+          <a class="btn btn-outline cut" href="resume.pdf" download="Ankush_Manhas_Resume.pdf" data-sfx="confirm" data-sfx-hover>DOWNLOAD RESUME</a>
+          <button class="btn btn-ghost" data-go="4" data-sfx-hover>open channel ›</button>
+        </div>
+
+        <div class="target mono">
+          <div><span>TARGET ROLES</span> AI/ML Engineer · AI Trainer · ML Engineer · Data Scientist</div>
+          <div><span>BASE</span> Punjab, India · open to Bengaluru, Gurugram and remote</div>
+        </div>
+      </div>
+
+      <aside class="id-card core-card cut-lg" data-sfx-hover>
+        <div class="id-top mono"><span>NEURAL CORE // FRAUD SCORER</span><span class="blink">● DEMO FEED</span></div>
+        <div class="core">
+          <canvas id="net" aria-label="Animation of a neural network scoring card transactions"></canvas>
+          <div class="core-readout mono">
+            <span>P(FRAUD)</span>
+            <b id="coreScore">0.00</b>
+            <em id="coreVerdict">CLEAR</em>
+          </div>
+          <div class="id-corners"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="feed mono" id="feed" aria-hidden="true"></div>
+        <div class="core-meta mono">KAFKA → REDIS → FASTAPI · 9 FEATURES · LOGISTIC REGRESSION</div>
+        <div class="id-name">OPERATOR RECORD</div>
+        <ul class="stats">
+          <li><span class="stat-k">Transactions streamed</span><span class="stat-v" data-count="24.4" data-dec="1" data-suf="M">24.4M</span></li>
+          <li><span class="stat-k">Frauds in top 1,000 alerts</span><span class="stat-v" data-count="199">199</span><small class="mono">random ≈ 1</small></li>
+          <li><span class="stat-k">Expert AI tasks accepted</span><span class="stat-v" data-count="3" data-suf=" / 3">3 / 3</span></li>
+          <li><span class="stat-k">Answer-key values hand-checked</span><span class="stat-v" data-count="24">24</span></li>
+          <li><span class="stat-k">Live apps deployed</span><span class="stat-v" data-count="3">3</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 02 PROJECTS -->
+  <section class="panel" id="projects" role="tabpanel" data-panel="1" hidden>
+    <div class="panel-head">
+      <span class="ph-num mono">02</span>
+      <h2>PROJECTS</h2>
+      <span class="ph-line"></span>
+      <span class="ph-meta mono">5 ENTRIES · SORTED BY TIER</span>
+    </div>
+
+    <div class="inv">
+      <div class="inv-list" id="projList" role="listbox" aria-label="Projects"></div>
+      <article class="inv-detail cut-lg" id="projDetail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- 03 SKILLS -->
+  <section class="panel" id="skills" role="tabpanel" data-panel="2" hidden>
+    <div class="panel-head">
+      <span class="ph-num mono">03</span>
+      <h2>SKILLS</h2>
+      <span class="ph-line"></span>
+      <span class="ph-meta mono">4 SLOTS INSTALLED</span>
+    </div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <!-- 04 EXPERIENCE -->
+  <section class="panel" id="experience" role="tabpanel" data-panel="3" hidden>
+    <div class="panel-head">
+      <span class="ph-num mono">04</span>
+      <h2>EXPERIENCE</h2>
+      <span class="ph-line"></span>
+      <span class="ph-meta mono">JOURNAL · 3 ENTRIES</span>
+    </div>
+    <div class="journal" id="journal"></div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="panel" id="contact" role="tabpanel" data-panel="4" hidden>
+    <div class="panel-head">
+      <span class="ph-num mono">05</span>
+      <h2>CONTACT</h2>
+      <span class="ph-line"></span>
+      <span class="ph-meta mono">CHANNEL OPEN · RESPONSE &lt; 24H</span>
+    </div>
+    <div class="contact">
+      <div class="contact-main">
+        <div class="eyebrow mono">// INCOMING CONNECTION</div>
+        <h1 class="contact-title glitch" data-text="LET'S BUILD">LET'S BUILD</h1>
+        <p class="lede">Hiring for AI/ML, AI training or evaluation work? I reply within a day.</p>
+        <a class="btn btn-primary cut big" href="mailto:ankushmanhas10736@gmail.com?subject=Hello%20Ankush" data-sfx="confirm" data-sfx-hover>
+          <span class="btn-key">✉</span> SEND A MESSAGE
+        </a>
+        <div class="mono dim mail">ankushmanhas10736@gmail.com</div>
+      </div>
+      <div class="links">
+        <a class="link-cell cut" href="https://github.com/Ankush-Manhas840" target="_blank" rel="noopener" data-sfx="click" data-sfx-hover><span class="mono">01</span><b>GITHUB</b><small>github.com/Ankush-Manhas840</small><i>↗</i></a>
+        <a class="link-cell cut" href="https://www.linkedin.com/in/ankush-manhas840" target="_blank" rel="noopener" data-sfx="click" data-sfx-hover><span class="mono">02</span><b>LINKEDIN</b><small>linkedin.com/in/ankush-manhas840</small><i>↗</i></a>
+        <a class="link-cell cut" href="resume.pdf" download="Ankush_Manhas_Resume.pdf" data-sfx="confirm" data-sfx-hover><span class="mono">03</span><b>RESUME</b><small>PDF · one page</small><i>↓</i></a>
+        <a class="link-cell cut" href="https://fraud-check.streamlit.app/" target="_blank" rel="noopener" data-sfx="click" data-sfx-hover><span class="mono">04</span><b>LIVE DEMO</b><small>fraud-check.streamlit.app</small><i>↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="credits mono">Music by Alejandro Magaña (A. M.) and sound effects from Mixkit · Designed and built by Ankush Manhas</div>
+</main>
+
+<!-- ============ RADIO + CONTROLS ============ -->
+<footer class="dock" id="dock">
+  <div class="radio cut" id="radio">
+    <canvas id="eq" width="120" height="34" aria-hidden="true"></canvas>
+    <div class="radio-info">
+      <div class="radio-station mono"><span id="stFreq">89.7</span> <b id="stName">NEON RAIN</b></div>
+      <div class="radio-track" id="stTrack">Cyberpunk City · A. M.</div>
+    </div>
+    <div class="radio-btns">
+      <button class="icon-btn" id="rPrev" aria-label="Previous station" data-sfx-hover>◀</button>
+      <button class="icon-btn play" id="rPlay" aria-label="Play or pause music" data-sfx-hover>❚❚</button>
+      <button class="icon-btn" id="rNext" aria-label="Next station" data-sfx-hover>▶</button>
+    </div>
+    <input type="range" id="rVol" min="0" max="100" value="55" aria-label="Music volume">
+  </div>
+  <div class="toggles">
+    <button class="tog on" id="tSfx" aria-pressed="true" data-sfx-hover>SFX</button>
+    <button class="tog on" id="tRain" aria-pressed="true" data-sfx-hover>RAIN</button>
+    <button class="tog" id="tMute" aria-pressed="false" data-sfx-hover>MUTE <small>M</small></button>
+  </div>
+  <div class="keys mono">
+    <span><kbd>Q</kbd><kbd>E</kbd> switch</span>
+    <span><kbd>1</kbd>–<kbd>5</kbd> jump</span>
+    <span><kbd>R</kbd> station</span>
+  </div>
+</footer>
+
+
+<script src="city.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="theme-dial.js"></script>
+</body>
+</html>

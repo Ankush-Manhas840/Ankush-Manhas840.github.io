@@ -1,245 +1,617 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANKUSH MANHAS // AI/ML ENGINEER</title>
-<meta name="description" content="Ankush Manhas, AI/ML engineer. Real-time fraud detection, RAG agents and expert AI evaluation tasks.">
-<meta name="theme-color" content="#0E0E17">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankush Manhas — Portfolio 2026</title>
+<meta name="theme-color" content="#F1EDE4">
+<meta name="description" content="Ankush Manhas — ML & data engineer. Real-time fraud detection, RAG agents, AI evaluation.">
+<script>
+  // Mark JS on, show loader; safety net removes loader if animation libs never start.
+  document.documentElement.classList.add('js','is-loading');
+  (function(){var h=document.documentElement,m=null;try{m=localStorage.getItem('am-mode')}catch(e){}
+    if(m!=='dark'&&m!=='light'){var v=h.getAttribute('data-theme');m=(v==='dark'||v==='light')?v:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+    h.setAttribute('data-mode',m);})();
+  setTimeout(function(){ if(!window.__motionStarted){ var l=document.getElementById('loader'); if(l) l.remove(); document.documentElement.classList.remove('is-loading'); } }, 6000);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EDE4; --ink:#141414; --mute:#6E6A62;
+  --accent:#FF4A1C; --accent2:#2D3BFF; --card:#E7E2D6;
+  --ink-rgb:20 20 20; --paper-rgb:241 237 228;
+  --display:'Anton',Impact,sans-serif; --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --serif:'Instrument Serif',Georgia,serif;
+  --pad:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+:root[data-mode=dark]{
+  --paper:#121211; --ink:#ECE7DD; --mute:#938D83; --card:#1D1C1A;
+  --accent:#FF5530; --accent2:#4655FF;
+  --ink-rgb:236 231 221; --paper-rgb:18 18 17; color-scheme:dark;
+}
+:root[data-mode=dark] .grain{opacity:.05}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+*{box-sizing:border-box;margin:0;padding:0}
+html.is-loading{overflow:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--paper)}
+
+/* animated film grain */
+.grain{position:fixed;inset:-100%;width:300%;height:300%;pointer-events:none;z-index:150;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-4%,6%)}33%{transform:translate(5%,-3%)}50%{transform:translate(-6%,-5%)}67%{transform:translate(3%,7%)}83%{transform:translate(6%,-6%)}100%{transform:translate(0,0)}}
+
+/* ---------- LOADER ---------- */
+.loader{position:fixed;inset:0;z-index:200;display:none;color:#F1EDE4}
+.js .loader{display:block}
+.ld-cols{position:absolute;inset:0;display:flex}
+.ld-cols i{flex:1;background:#141414;margin-right:-1px}
+.ld-ui{position:absolute;inset:0;padding:20px var(--pad) 26px;display:grid;grid-template-rows:auto 1fr auto;opacity:0}
+.ld-top{display:flex;justify-content:space-between;gap:16px;color:rgba(241,237,228,.65)}
+.ld-status{display:flex;align-items:center;gap:10px;color:#F1EDE4}
+.ld-status i{width:8px;height:8px;background:var(--accent);animation:blink .7s steps(2) infinite}
+.ld-name{align-self:center;font-family:var(--display);text-transform:uppercase;font-size:clamp(64px,13vw,220px);line-height:.92}
+.ld-name .l2{color:transparent;-webkit-text-stroke:1.5px #F1EDE4}
+.ld-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ld-meta{max-width:30ch;color:rgba(241,237,228,.65)}
+.ld-count{font-family:var(--display);font-size:clamp(90px,15vw,250px);line-height:1;overflow:hidden;display:flex;align-items:flex-start}
+.ld-count small{font-size:.28em;color:var(--accent);margin:.25em 0 0 .1em}
+.ld-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- CURSOR / PROGRESS ---------- */
+.cursor,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;display:none}
+.has-cursor .cursor,.has-cursor .cursor-ring{display:block}
+.has-cursor, .has-cursor a, .has-cursor button{cursor:none}
+.cursor{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff;mix-blend-mode:difference}
+.cursor-ring{width:46px;height:46px;margin:-23px 0 0 -23px;border:1px solid #fff;mix-blend-mode:difference;display:none;align-items:center;justify-content:center}
+.has-cursor .cursor-ring{display:flex}
+.cursor-ring span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:0;color:var(--paper)}
+.cursor-ring.is-label{mix-blend-mode:normal;background:var(--accent);border-color:var(--accent)}
+.cursor-ring.is-label span{opacity:1}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:60}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:14px var(--pad);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+  mix-blend-mode:difference;color:#fff}
+nav a{text-decoration:none;margin-left:22px;display:inline-block}
+nav .links{display:flex}
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:700px){nav .links a:not(:last-child){display:none}}
+
+.mono{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+section{padding:0 var(--pad)}
+
+/* drawable rules (animated via --s) */
+.draw,.draw-top{position:relative}
+.draw::after,.draw-top::before{content:"";position:absolute;left:0;right:0;height:var(--lw,1.5px);background:var(--ink);opacity:var(--lo,1);transform:scaleX(var(--s,1));transform-origin:left}
+.draw::after{bottom:0}.draw-top::before{top:0}
+
+/* split helpers */
+.sw{overflow:hidden;padding:.12em .03em;margin:-.12em -.03em;vertical-align:top}
+.digits{display:inline-flex;align-items:flex-start;overflow:hidden;height:1em;line-height:1}
+.digits .col{display:flex;flex-direction:column}
+.digits .col span{height:1em;display:block;flex-shrink:0}
+
+/* ---------- COVER ---------- */
+.cover{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding-top:62px;padding-bottom:28px;position:relative;overflow:hidden}
+.cover-top{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:14px}
+.cover-top div:nth-child(n+3){text-align:right}
+.cover-title{align-self:center;position:relative}
+.cover-title h1{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;font-size:clamp(84px,19vw,330px)}
+.cover-title h1 .ln{display:block;white-space:nowrap}
+.cover-title h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.cover-title h1 .dot{color:var(--accent)}
+.cover-title .yr{position:absolute;right:0;top:6%;font-family:var(--serif);font-style:italic;font-size:clamp(28px,5vw,80px);color:var(--accent)}
+.badge-wrap{position:absolute;right:8%;bottom:-6%;width:clamp(110px,13vw,180px);aspect-ratio:1}
+.badge{width:100%;height:100%;display:block}
+.cover-bottom{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:end;padding-top:16px}
+.cover-bottom p{font-size:clamp(18px,2vw,26px);line-height:1.3;max-width:28ch}
+.cover-bottom p em{font-family:var(--serif);font-size:1.15em}
+.cover-bottom .scroll{text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.scroll-line{width:1px;height:46px;background:rgb(var(--ink-rgb) / .25);position:relative;overflow:hidden}
+.scroll-line i{position:absolute;left:0;top:0;width:100%;height:40%;background:var(--accent);animation:scrollcue 1.8s var(--ease) infinite}
+@keyframes scrollcue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+@media(max-width:700px){
+  .cover{min-height:auto;gap:40px}.cover-top{grid-template-columns:1fr 1fr}.cover-top div:nth-child(n+3){display:none}
+  .cover-bottom{grid-template-columns:1fr}.cover-bottom .scroll{justify-content:flex-start}
+  .badge-wrap{position:relative;right:auto;bottom:auto;margin:28px 0 0 auto;width:110px}.cover-title .yr{top:-40px}
+}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee .track{display:inline-flex;font-family:var(--display);font-size:clamp(28px,4vw,54px);text-transform:uppercase;will-change:transform}
+.marquee .track > div{display:flex;flex-shrink:0}
+.marquee span{margin:0 28px}
+.marquee .star{color:var(--accent);display:inline-block}
+
+/* section header */
+.sh{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px;padding:110px 0 18px}
+.sh .num{font-family:var(--display);font-size:clamp(60px,9vw,140px);line-height:1;color:var(--accent);margin-bottom:-.08em}
+.sh h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,110px);line-height:.9}
+
+/* CONTENTS */
+.toc{padding-bottom:40px}
+.toc a{--lw:1px;--lo:.35;display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:16px;padding:18px 12px;margin:0 -12px;text-decoration:none;isolation:isolate;overflow:hidden;transition:color .5s var(--ease)}
+.toc a::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.toc a:hover{color:var(--paper)}
+.toc a:hover::before{transform:scaleY(1);transform-origin:top}
+.toc .t{font-family:var(--display);font-size:clamp(30px,4.5vw,64px);text-transform:uppercase;line-height:1;display:flex;align-items:center;gap:18px}
+.toc .arr{color:var(--accent);display:inline-block;transform:translateX(-40px);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.toc a:hover .arr{transform:none;opacity:1}
+@media(max-width:700px){.toc a{grid-template-columns:34px 1fr auto}}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);padding:48px 0 20px}
+.portrait{aspect-ratio:4/5;background:var(--ink);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portrait .mono-big{font-family:var(--display);color:var(--paper);font-size:clamp(120px,18vw,260px);line-height:1;letter-spacing:-.04em;will-change:transform}
+.portrait .mono-big b{color:var(--accent);font-weight:400;display:inline-block}
+.portrait .cap{position:absolute;left:14px;bottom:12px;color:var(--paper);opacity:.7}
+.portrait .cap2{position:absolute;right:14px;top:12px;color:var(--paper);opacity:.7}
+.portrait .scan{position:absolute;left:0;right:0;height:1px;background:var(--accent);top:0;opacity:.8;box-shadow:0 0 18px 2px rgba(255,74,28,.6)}
+.about-text .lead{font-size:clamp(24px,3vw,42px);line-height:1.15;letter-spacing:-.015em;font-weight:500}
+.about-text .lead em{font-family:var(--serif);font-weight:400;color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);margin-top:40px;border-top:1.5px solid var(--ink)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid rgb(var(--ink-rgb) / .35)}
+.facts div:nth-child(odd){border-right:1px solid rgb(var(--ink-rgb) / .35)}
+.facts div:nth-child(even){padding-left:16px}
+.facts .k{color:var(--mute);display:block;margin-bottom:4px}
+.facts .v{font-weight:600;font-size:17px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.portrait{max-width:420px}}
+
+/* EXPERIENCE */
+.xp{display:grid;grid-template-columns:3fr 9fr;gap:clamp(20px,4vw,60px);padding:40px 0}
+.xp .when{position:sticky;top:80px;align-self:start}
+.xp .when .now{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--paper);padding:5px 10px;margin-top:12px}
+.xp .when .now i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:blink 1.4s infinite}
+.xp h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.5vw,64px);line-height:.95}
+.xp h3 small{display:block;font-family:var(--serif);text-transform:none;font-style:italic;font-size:.5em;color:var(--mute);margin-top:8px}
+.xp p{max-width:62ch;margin-top:20px;font-size:17px}
+.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;perspective:1000px}
+.domain{border:1.5px solid var(--ink);padding:18px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.domain::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:circle(0% at var(--mx,50%) var(--my,50%));transition:clip-path .7s var(--ease);z-index:-1}
+.domain:hover{color:var(--paper)}
+.domain:hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.domain .d{font-family:var(--display);font-size:30px;text-transform:uppercase;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:1px solid var(--ink);border-radius:99px;padding:5px 12px;font-family:var(--mono);font-size:12px;transition:background .3s,color .3s}
+.chip:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+@media(max-width:860px){.xp{grid-template-columns:1fr}.xp .when{position:static}.domains{grid-template-columns:1fr}}
+
+/* WORKS */
+.work{--lw:1.5px;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.5vw,36px);padding:70px 0}
+.work .meta{grid-column:1/5;display:flex;flex-direction:column;gap:22px}
+.work .vis{grid-column:5/13}
+.work.flip .meta{grid-column:9/13;order:2}
+.work.flip .vis{grid-column:1/9;order:1}
+.work .idx{font-family:var(--display);font-size:clamp(70px,9vw,150px);line-height:1;display:inline-block}
+.work h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(36px,4vw,62px);line-height:.95}
+.work .sub{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--mute);line-height:1.2}
+.work .spec{border-top:1.5px solid var(--ink)}
+.work .spec div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid rgb(var(--ink-rgb) / .3);font-size:14px}
+.work .spec .k{color:var(--mute)}
+.work .desc{font-size:16px;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1.5px solid var(--ink);text-decoration:none;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover{color:var(--paper)}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.fill:hover{border-color:var(--ink)}
+.frame-wrap{perspective:1200px}
+.frame{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--card);border:1.5px solid var(--ink);transform-style:preserve-3d;will-change:transform}
+.frame svg{width:100%;height:100%;display:block}
+.frame .tag{position:absolute;left:14px;top:12px;z-index:2}
+.frame .tag2{position:absolute;right:14px;bottom:12px;z-index:2}
+.frame.dark{background:var(--ink);color:var(--paper)}
+.frame.blue{background:var(--accent2);color:var(--paper)}
+.frame.orange{background:var(--accent);color:var(--paper)}
+.frame .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%);opacity:0;transition:opacity .4s;z-index:3}
+.frame:hover .glare{opacity:1}
+#cropViz rect,#carViz .pt,#ragViz .node{transform-box:fill-box;transform-origin:50% 50%}
+#cropViz rect{transform-origin:50% 100%}
+#cropViz rect:not(.hot),#cropViz .yield{fill:var(--ink)}#cropViz .furrow{stroke:var(--ink)}#cropViz rect.hot{fill:var(--accent)}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.mini{border:1.5px solid var(--ink);padding:14px;font-size:13px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.mini b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;text-transform:uppercase}
+@media(max-width:860px){.work .meta,.work .vis,.work.flip .meta,.work.flip .vis{grid-column:1/-1;order:initial}.minis{grid-template-columns:1fr}}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 20px}
+.skill{border:1.5px solid var(--ink);margin-left:-1.5px;padding:22px 18px 26px;min-height:300px}
+.skill h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;margin:14px 0 18px}
+.skill li{list-style:none;padding:7px 0;border-bottom:1px dashed rgb(var(--ink-rgb) / .35);font-size:15px;transition:padding .4s var(--ease),color .3s}
+.skill li:hover{padding-left:10px;color:var(--accent)}
+.skill:nth-child(2){background:var(--ink);color:var(--paper)}
+.skill:nth-child(2) li{border-color:rgb(var(--paper-rgb) / .3)}
+@media(max-width:960px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+
+/* CONTACT */
+.contact{background:var(--ink);color:var(--paper);padding:110px var(--pad) 30px;margin-top:110px;position:relative}
+.contact .mono{color:rgb(var(--paper-rgb) / .6)}
+.contact h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(70px,15vw,250px);line-height:.86;margin:22px 0 40px}
+.contact h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--accent);font-weight:400}
+.mail{position:relative;display:inline-block;font-size:clamp(20px,3.4vw,48px);text-decoration:none;padding-bottom:6px;word-break:break-all}
+.mail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(var(--s,1));transform-origin:left}
+.mail:hover{color:var(--accent)}
+.clinks{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1.5px solid rgb(var(--paper-rgb) / .4)}
+.clinks a{padding:22px 0;text-decoration:none;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgb(var(--paper-rgb) / .4);margin-right:20px;font-family:var(--display);text-transform:uppercase;font-size:26px;transition:color .3s}
+.clinks a span{display:inline-block;transition:transform .5s var(--ease)}
+.clinks a:hover{color:var(--accent)}
+.clinks a:hover span{transform:translate(4px,-4px) rotate(0deg) scale(1.2)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:70px}
+@media(max-width:860px){.clinks{grid-template-columns:1fr 1fr}}
+
+
+/* ---------- MODE TOGGLE ---------- */
+.nav-r{display:flex;align-items:center;gap:26px}
+.mode-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:4px 0}
+.mode-ico{width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform .8s cubic-bezier(.65,0,.35,1)}
+[data-mode=dark] .mode-ico{transform:rotate(180deg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- THEME LAUNCHER ---------- */
+.ts-launch{all:unset;box-sizing:border-box;position:fixed;right:22px;bottom:22px;z-index:55;width:62px;height:62px;border-radius:50%;background:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 34px rgb(0 0 0 / .28);transition:background-color .5s}
+.ts-launch i{position:absolute;inset:8px;border-radius:50%;background:var(--ring);-webkit-mask:radial-gradient(closest-side,transparent 60%,#000 63%);mask:radial-gradient(closest-side,transparent 60%,#000 63%);animation:tsspin 12s linear infinite}
+.ts-launch b{width:10px;height:10px;border-radius:50%;background:var(--paper);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ts-launch:hover b{transform:scale(1.6)}
+.ts-launch span{position:absolute;right:74px;top:50%;transform:translate(10px,-50%);padding:8px 13px 7px;border-radius:999px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .45s cubic-bezier(.16,1,.3,1)}
+.ts-launch span em{font-style:normal;color:var(--accent)}
+.ts-launch:hover span,.ts-launch:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@keyframes tsspin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.ts-launch{width:52px;height:52px;right:14px;bottom:14px}.ts-launch span{display:none}}
+
+/* ---------- THEME INDEX ---------- */
+.ts{position:fixed;inset:0;z-index:250;color:var(--paper)}
+.ts[hidden]{display:none}
+.ts-cols{position:absolute;inset:0;display:flex}
+.ts-cols i{flex:1;background:var(--ink);margin-right:-1px}
+.ts-inner{position:absolute;inset:0;overflow:auto;padding:22px var(--pad) 26px;display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+.ts-head,.ts-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:rgb(var(--paper-rgb) / .7)}
+.ts-close{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:9px 14px 8px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgb(var(--paper-rgb) / .5);color:var(--paper);transition:background-color .25s,color .25s}
+.ts-close:hover{background:var(--paper);color:var(--ink)}
+.ts-close kbd{font-family:inherit;opacity:.6}
+.ts-list{list-style:none;align-self:center;display:grid;grid-template-columns:56px max-content minmax(0,1fr) auto auto;column-gap:22px}
+.ts-list li{display:contents}
+.ts-row{--lw:1px;--lo:.28;position:relative;grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;padding:12px 14px;text-decoration:none;color:inherit;isolation:isolate;overflow:hidden;transition:color .45s var(--ease)}
+.ts-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--paper);opacity:.28;transform:scaleX(var(--s,1));transform-origin:left}
+a.ts-row::before{content:"";position:absolute;inset:0;background:var(--tb);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+a.ts-row:hover,a.ts-row:focus-visible{color:var(--tf);outline:none}
+a.ts-row:hover::before,a.ts-row:focus-visible::before{transform:scaleY(1);transform-origin:top}
+a.ts-row:hover .ts-num,a.ts-row:focus-visible .ts-num{color:var(--ta)}
+.ts-num{opacity:.8;transition:color .3s}
+.ts-name{overflow:hidden;padding:.08em 0;margin:-.08em 0}
+.ts-nm{display:inline-block;font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,5vw,82px);line-height:1;white-space:nowrap}
+.ts-line{opacity:.7;text-transform:none;letter-spacing:.02em}
+.ts-sw{display:flex}
+.ts-sw i{width:18px;height:18px;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 1.5px rgb(var(--paper-rgb) / .9)}
+.ts-go{justify-self:end;display:inline-flex;gap:8px;align-items:center}
+.ts-go b{display:inline-block;font-weight:400;transition:transform .5s var(--ease)}
+a.ts-row:hover .ts-go b{transform:translate(4px,-4px)}
+.is-here .ts-nm{color:var(--accent)}
+.ts-modes{display:inline-flex;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgb(var(--paper-rgb) / .5)}
+.ts-modes button{all:unset;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px 5px;border-radius:999px;transition:background-color .3s,color .3s}
+.ts-modes button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+@media(max-width:1100px){.ts-list{grid-template-columns:48px max-content minmax(0,1fr) auto}.ts-sw{display:none}}
+@media(max-width:760px){.ts-list{grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px}.ts-row{padding:12px 4px}.ts-line{display:none}.ts-nm{font-size:clamp(24px,7.6vw,48px)}}
+
+/* ---------- EDITION SWITCH TRANSITION ---------- */
+.tx{position:fixed;inset:0;z-index:400;color:var(--tf);pointer-events:all}
+.tx[hidden]{display:none}
+.tx-cols{position:absolute;inset:0;display:flex}
+.tx-cols i{flex:1;background:var(--tb);margin-right:-1px}
+.tx-ui{position:absolute;inset:0;padding:22px var(--pad) 30px;display:grid;grid-template-rows:auto 1fr auto}
+.tx-top{display:flex;justify-content:space-between;gap:16px;opacity:0}
+.tx-name{align-self:center;font-family:var(--display);text-transform:uppercase;font-size:clamp(70px,15vw,250px);line-height:1;overflow:hidden;white-space:nowrap;padding:.06em 0}
+.tx-name .c{display:inline-block}
+.tx-bar{height:4px;background:rgb(127 127 127 / .25)}
+.tx-bar i{display:block;height:100%;background:var(--ta);transform:scaleX(0);transform-origin:left}
+
+@media(prefers-reduced-motion:reduce){.grain,.scroll-line i,.ts-launch i{animation:none}}
+</style>
 </head>
-<body class="booting">
+<body>
 
-<canvas id="city" aria-hidden="true"></canvas>
-<div class="fx fx-glow" aria-hidden="true"></div>
-<div class="fx fx-scan" aria-hidden="true"></div>
-<div class="fx fx-vignette" aria-hidden="true"></div>
-<div class="fx fx-tear" id="tear" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="reticle" id="reticle" aria-hidden="true"><span></span></div>
-
-<!-- ============ BOOT ============ -->
-<section id="boot" aria-label="Start">
-  <div class="boot-corner tl mono">NEURAL LINK // BUILD 26.11<br>NODE: PUNJAB-IN-01</div>
-  <div class="boot-corner tr mono" id="bootClock">--:--:--</div>
-  <div class="boot-core">
-    <div class="boot-tag mono">// IDENTITY FILE</div>
-    <h1 class="boot-name glitch" data-text="ANKUSH MANHAS">ANKUSH MANHAS</h1>
-    <div class="boot-role">AI/ML ENGINEER <span class="sep">//</span> RAG <span class="sep">·</span> STREAMING ML <span class="sep">·</span> AI EVALUATION</div>
-    <pre class="boot-log mono" id="bootLog" aria-live="polite"></pre>
-    <div class="boot-actions" id="bootActions">
-      <button class="btn btn-primary cut" id="jackIn" data-sfx-hover>
-        <span class="btn-key">ENTER</span> JACK IN <small>sound on</small>
-      </button>
-      <button class="btn btn-ghost" id="silentIn" data-sfx-hover>enter without sound</button>
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-cols"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ld-ui">
+    <div class="ld-top mono"><span>A.M.® — Portfolio</span><span class="ld-status"><i></i><span id="ldStatus">Initialising</span></span><span>Vol. 01 / 2026</span></div>
+    <div class="ld-name"><div class="l1">Ankush</div><div class="l2">Manhas</div></div>
+    <div class="ld-bottom">
+      <p class="ld-meta mono">ML / Data Engineer<br>Real-time systems · RAG · AI evaluation</p>
+      <div class="ld-count"><span id="ldNum">000</span><small>%</small></div>
     </div>
-    <p class="boot-note mono">Headphones recommended. Music and sound effects play after you enter.</p>
   </div>
-  <div class="boot-bar"><i id="bootBar"></i></div>
+  <div class="ld-bar" id="ldBar"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>View</span></div>
+
+<nav>
+  <a href="#top" style="margin:0" data-magnetic>A.M.®</a>
+  <div class="nav-r">
+    <div class="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#works">Works</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+    <button class="mode-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span class="mode-ico" aria-hidden="true"></span><span class="mode-txt">Dark</span></button>
+  </div>
+</nav>
+
+<main>
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-top mono draw">
+    <div data-scramble>Ankush Manhas</div>
+    <div data-scramble>ML / Data Engineer</div>
+    <div data-scramble>Punjab, India — Open to relocate</div>
+    <div data-scramble>Vol. 01 — Edition 2026</div>
+  </div>
+  <div class="cover-title">
+    <span class="yr">'26</span>
+    <h1 aria-label="Portfolio Ankush."><span class="ln l1">Port<span class="o">folio</span></span><span class="ln l2">Ankush<span class="dot">.</span></span></h1>
+    <div class="badge-wrap" data-magnetic>
+      <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <circle cx="100" cy="100" r="99" fill="#FF4A1C"/>
+        <g class="badge-ring"><text font-family="JetBrains Mono" font-size="15" letter-spacing="3.2" fill="#F1EDE4"><textPath href="#c">AVAILABLE FOR WORK • ML • DATA • AI •</textPath></text></g>
+        <text x="100" y="116" text-anchor="middle" font-family="Anton" font-size="46" fill="#F1EDE4">↓</text>
+      </svg>
+    </div>
+  </div>
+  <div class="cover-bottom draw-top">
+    <p class="hero-p">I build <em>machine-learning systems</em> that run in real time and data products people can trust.</p>
+    <div class="scroll mono"><span>Scroll to read</span><span class="scroll-line"><i></i></span></div>
+  </div>
 </section>
 
-<!-- ============ MAIN MENU ============ -->
-<section id="menu" aria-label="Main menu">
-  <div class="menu-col">
-    <div class="menu-logo">
-      <div class="mono menu-tag">// NEURAL LINK ESTABLISHED · AM-840</div>
-      <h1 class="menu-title glitch" data-text="ANKUSH MANHAS">ANKUSH MANHAS</h1>
-      <div class="menu-sub"><span>AI/ML ENGINEER</span><i></i><span class="mono">SELECT A FILE TO OPEN</span></div>
-    </div>
-    <ul class="menu-list" id="menuList" role="menu"></ul>
-    <div class="menu-foot mono">BUILD 26.11 · NODE PUNJAB-IN-01 · <span id="menuClock">IST --:--</span></div>
+<div class="marquee" aria-hidden="true"><div class="track"><div>
+  <span>Real-time ML</span><span class="star">✸</span><span>RAG Agents</span><span class="star">✸</span><span>AI Evaluation</span><span class="star">✸</span><span>Kafka · Redis · FastAPI</span><span class="star">✸</span><span>Python · SQL</span><span class="star">✸</span>
+</div></div></div>
+
+<!-- CONTENTS -->
+<section>
+  <div class="sh draw"><span class="num">00</span><h2>Contents</h2><span class="mono" data-scramble>Index</span></div>
+  <div class="toc">
+    <a href="#about" class="draw"><span class="mono">01</span><span class="t">About me <span class="arr">→</span></span><span class="mono">p. 02</span></a>
+    <a href="#experience" class="draw"><span class="mono">02</span><span class="t">Experience <span class="arr">→</span></span><span class="mono">p. 03</span></a>
+    <a href="#works" class="draw"><span class="mono">03</span><span class="t">Selected works <span class="arr">→</span></span><span class="mono">p. 04—07</span></a>
+    <a href="#skills" class="draw"><span class="mono">04</span><span class="t">Skills &amp; tools <span class="arr">→</span></span><span class="mono">p. 08</span></a>
+    <a href="#contact" class="draw"><span class="mono">05</span><span class="t">Contact <span class="arr">→</span></span><span class="mono">p. 09</span></a>
   </div>
-  <aside class="menu-preview cut-lg" id="menuPreview" aria-live="polite"></aside>
-  <div class="menu-hints mono"><span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>ENTER</kbd> open</span><span><kbd>ESC</kbd> back to menu</span></div>
 </section>
 
-<!-- ============ HUD ============ -->
-<header class="hud" id="hud">
-  <button class="hud-menu" id="toMenu" data-sfx-hover aria-label="Main menu"><span class="burger"><i></i><i></i><i></i></span>MENU <kbd>ESC</kbd></button>
-  <a class="hud-mark" href="#profile" data-tab-link="0" data-sfx-hover>
-    <span class="mark-box">AM</span>
-    <span class="mark-text"><b>ANKUSH MANHAS</b><small class="mono">AI/ML ENGINEER · PUNJAB, IN</small></span>
-  </a>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <span class="key-hint" aria-hidden="true">Q</span>
-    <button role="tab" class="tab" data-tab="0" aria-selected="true"  data-sfx-hover><em>01</em>PROFILE</button>
-    <button role="tab" class="tab" data-tab="1" aria-selected="false" data-sfx-hover><em>02</em>PROJECTS</button>
-    <button role="tab" class="tab" data-tab="2" aria-selected="false" data-sfx-hover><em>03</em>SKILLS</button>
-    <button role="tab" class="tab" data-tab="3" aria-selected="false" data-sfx-hover><em>04</em>EXPERIENCE</button>
-    <button role="tab" class="tab" data-tab="4" aria-selected="false" data-sfx-hover><em>05</em>CONTACT</button>
-    <span class="key-hint" aria-hidden="true">E</span>
-  </nav>
-  <div class="hud-right mono">
-    <span class="status-dot"></span> OPEN TO WORK
-    <span class="hud-clock" id="hudClock">--:--</span>
+<!-- ABOUT -->
+<section id="about">
+  <div class="sh draw"><span class="num">01</span><h2>About me</h2><span class="mono" data-scramble>Hello —</span></div>
+  <div class="about">
+    <div class="portrait">
+      <span class="mono cap2">Fig. 01</span>
+      <div class="mono-big">A<b>M</b></div>
+      <span class="scan"></span>
+      <span class="mono cap">Ankush Manhas — Mukerian, Punjab</span>
+    </div>
+    <div class="about-text">
+      <p class="lead">Computer science graduate who likes the <em>messy middle</em> of ML: streaming data, drift, leakage, and proving that an answer is actually right.</p>
+      <p class="body-p" style="margin-top:24px;max-width:58ch">I finished my B.Tech in Computer Science at Chandigarh University in 2026. Today I write expert-level evaluation tasks that test frontier AI coding agents. Before that I shipped end-to-end projects: a live fraud-detection pipeline, a RAG agent over Indian annual reports, and deployed prediction apps.</p>
+      <div class="facts">
+        <div><span class="k mono">Based in</span><span class="v">Punjab, India</span></div>
+        <div><span class="k mono">Open to</span><span class="v">Bengaluru · Mumbai · Hyderabad · Remote</span></div>
+        <div><span class="k mono">Education</span><span class="v">B.Tech CSE, Chandigarh University</span></div>
+        <div><span class="k mono">Graduated</span><span class="v">May 2026</span></div>
+        <div><span class="k mono">Currently</span><span class="v">AI Evaluation Task Author</span></div>
+        <div><span class="k mono">Looking for</span><span class="v">ML, Data &amp; Quant roles</span></div>
+      </div>
+    </div>
   </div>
-</header>
+</section>
 
-<main id="main">
-
-  <!-- 01 PROFILE -->
-  <section class="panel" id="profile" role="tabpanel" data-panel="0">
-    <div class="panel-head">
-      <span class="ph-num mono">01</span>
-      <h2>PROFILE</h2>
-      <span class="ph-line"></span>
-      <span class="ph-meta mono">FILE // AM-840 · CLEARANCE: PUBLIC</span>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sh draw"><span class="num">02</span><h2>Experience</h2><span class="mono" data-scramble>Work</span></div>
+  <div class="xp">
+    <div class="when">
+      <div class="mono">Nov 2026 — Present</div>
+      <div class="mono" style="color:var(--mute);margin-top:4px">Contract · Remote</div>
+      <div class="now mono"><i></i>Current</div>
     </div>
-
-    <div class="profile-grid">
-      <div class="profile-main">
-        <div class="eyebrow mono">// ENGINEER WHO SHIPS AI SYSTEMS END TO END</div>
-        <h1 class="hero-name glitch" data-text="ANKUSH MANHAS">ANKUSH MANHAS</h1>
-        <div class="hero-role">
-          <span class="chip-red">AI/ML ENGINEER</span>
-          <span class="mono dim">PYTHON · LLMs · RAG · LANGCHAIN · FASTAPI · KAFKA</span>
-        </div>
-        <p class="lede">
-          Computer Science graduate (B.Tech, 2026) who builds AI systems and then <b>measures them before trusting them</b>.
-          I built a live fraud-detection pipeline over 24.4 million card transactions, I'm building a RAG agent that reads
-          Indian annual reports and cites the page, and I write expert-level tasks that test frontier AI coding agents for Handshake AI.
-        </p>
-        <p class="lede dim">
-          I work like an experimenter: I remove a feature or a dataset when the evidence says so, even a strong one.
-          On the fraud model, I took out a feature that looked useful because it cut the frauds caught in the top 1,000 alerts from 150 to 17.
-        </p>
-
-        <div class="cta-row">
-          <button class="btn btn-primary cut" data-go="1" data-sfx-hover>VIEW PROJECTS <span class="arrow">→</span></button>
-          <a class="btn btn-outline cut" href="resume.pdf" download="Ankush_Manhas_Resume.pdf" data-sfx="confirm" data-sfx-hover>DOWNLOAD RESUME</a>
-          <button class="btn btn-ghost" data-go="4" data-sfx-hover>open channel ›</button>
-        </div>
-
-        <div class="target mono">
-          <div><span>TARGET ROLES</span> AI/ML Engineer · AI Trainer · ML Engineer · Data Scientist</div>
-          <div><span>BASE</span> Punjab, India · open to Bengaluru, Gurugram and remote</div>
-        </div>
+    <div>
+      <h3><span class="split">AI Evaluation Task Author</span><small>at Handshake AI</small></h3>
+      <p class="body-p">I build expert-level tasks that test frontier AI coding agents. All three of my tasks cleared the full multi-stage review pipeline. For each one I wrote reference solutions, seeded data generators and sandboxed Docker verifiers with strict numeric tolerances. I set the difficulty by checking 5 valid methods and more than 9 shortcut strategies per case.</p>
+      <div class="domains">
+        <div class="domain"><span class="mono">Task 01</span><span class="d">Chemistry</span><span class="mono">Nonlinear least squares · Gauss–Newton</span></div>
+        <div class="domain"><span class="mono">Task 02</span><span class="d">Mechanical<br>Engineering</span><span class="mono">FEniCSx finite-element eigensolver</span></div>
+        <div class="domain"><span class="mono">Task 03</span><span class="d">Astro&shy;physics</span><span class="mono">Astropy orbit determination</span></div>
       </div>
-
-      <aside class="id-card core-card cut-lg" data-sfx-hover>
-        <div class="id-top mono"><span>NEURAL CORE // FRAUD SCORER</span><span class="blink">● DEMO FEED</span></div>
-        <div class="core">
-          <canvas id="net" aria-label="Animation of a neural network scoring card transactions"></canvas>
-          <div class="core-readout mono">
-            <span>P(FRAUD)</span>
-            <b id="coreScore">0.00</b>
-            <em id="coreVerdict">CLEAR</em>
-          </div>
-          <div class="id-corners"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="feed mono" id="feed" aria-hidden="true"></div>
-        <div class="core-meta mono">KAFKA → REDIS → FASTAPI · 9 FEATURES · LOGISTIC REGRESSION</div>
-        <div class="id-name">OPERATOR RECORD</div>
-        <ul class="stats">
-          <li><span class="stat-k">Transactions streamed</span><span class="stat-v" data-count="24.4" data-dec="1" data-suf="M">24.4M</span></li>
-          <li><span class="stat-k">Frauds in top 1,000 alerts</span><span class="stat-v" data-count="199">199</span><small class="mono">random ≈ 1</small></li>
-          <li><span class="stat-k">Expert AI tasks accepted</span><span class="stat-v" data-count="3" data-suf=" / 3">3 / 3</span></li>
-          <li><span class="stat-k">Answer-key values hand-checked</span><span class="stat-v" data-count="24">24</span></li>
-          <li><span class="stat-k">Live apps deployed</span><span class="stat-v" data-count="3">3</span></li>
-        </ul>
-      </aside>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Docker</span><span class="chip">NumPy / SciPy</span><span class="chip">FEniCSx</span><span class="chip">Astropy</span><span class="chip">Verification design</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 02 PROJECTS -->
-  <section class="panel" id="projects" role="tabpanel" data-panel="1" hidden>
-    <div class="panel-head">
-      <span class="ph-num mono">02</span>
-      <h2>PROJECTS</h2>
-      <span class="ph-line"></span>
-      <span class="ph-meta mono">5 ENTRIES · SORTED BY TIER</span>
-    </div>
+<!-- WORKS -->
+<section id="works">
+  <div class="sh draw"><span class="num">03</span><h2>Selected works</h2><span class="mono" data-scramble>2025—26</span></div>
 
-    <div class="inv">
-      <div class="inv-list" id="projList" role="listbox" aria-label="Projects"></div>
-      <article class="inv-detail cut-lg" id="projDetail" aria-live="polite"></article>
-    </div>
-  </section>
-
-  <!-- 03 SKILLS -->
-  <section class="panel" id="skills" role="tabpanel" data-panel="2" hidden>
-    <div class="panel-head">
-      <span class="ph-num mono">03</span>
-      <h2>SKILLS</h2>
-      <span class="ph-line"></span>
-      <span class="ph-meta mono">4 SLOTS INSTALLED</span>
-    </div>
-    <div class="slots" id="slots"></div>
-  </section>
-
-  <!-- 04 EXPERIENCE -->
-  <section class="panel" id="experience" role="tabpanel" data-panel="3" hidden>
-    <div class="panel-head">
-      <span class="ph-num mono">04</span>
-      <h2>EXPERIENCE</h2>
-      <span class="ph-line"></span>
-      <span class="ph-meta mono">JOURNAL · 3 ENTRIES</span>
-    </div>
-    <div class="journal" id="journal"></div>
-  </section>
-
-  <!-- 05 CONTACT -->
-  <section class="panel" id="contact" role="tabpanel" data-panel="4" hidden>
-    <div class="panel-head">
-      <span class="ph-num mono">05</span>
-      <h2>CONTACT</h2>
-      <span class="ph-line"></span>
-      <span class="ph-meta mono">CHANNEL OPEN · RESPONSE &lt; 24H</span>
-    </div>
-    <div class="contact">
-      <div class="contact-main">
-        <div class="eyebrow mono">// INCOMING CONNECTION</div>
-        <h1 class="contact-title glitch" data-text="LET'S BUILD">LET'S BUILD</h1>
-        <p class="lede">Hiring for AI/ML, AI training or evaluation work? I reply within a day.</p>
-        <a class="btn btn-primary cut big" href="mailto:ankushmanhas10736@gmail.com?subject=Hello%20Ankush" data-sfx="confirm" data-sfx-hover>
-          <span class="btn-key">✉</span> SEND A MESSAGE
-        </a>
-        <div class="mono dim mail">ankushmanhas10736@gmail.com</div>
+  <!-- 01 Fraud -->
+  <article class="work draw">
+    <div class="meta">
+      <span class="idx">01</span>
+      <h3 class="split">Real-time Fraud Detection</h3>
+      <p class="sub">Streaming 24.4M transactions, scored as they arrive.</p>
+      <div class="spec">
+        <div><span class="k mono">Type</span><span>Streaming ML system</span></div>
+        <div><span class="k mono">Stack</span><span>Kafka · Redis · FastAPI · Streamlit</span></div>
+        <div><span class="k mono">Status</span><span>Deployed live</span></div>
       </div>
-      <div class="links">
-        <a class="link-cell cut" href="https://github.com/Ankush-Manhas840" target="_blank" rel="noopener" data-sfx="click" data-sfx-hover><span class="mono">01</span><b>GITHUB</b><small>github.com/Ankush-Manhas840</small><i>↗</i></a>
-        <a class="link-cell cut" href="https://www.linkedin.com/in/ankush-manhas840" target="_blank" rel="noopener" data-sfx="click" data-sfx-hover><span class="mono">02</span><b>LINKEDIN</b><small>linkedin.com/in/ankush-manhas840</small><i>↗</i></a>
-        <a class="link-cell cut" href="resume.pdf" download="Ankush_Manhas_Resume.pdf" data-sfx="confirm" data-sfx-hover><span class="mono">03</span><b>RESUME</b><small>PDF · one page</small><i>↓</i></a>
-        <a class="link-cell cut" href="https://fraud-check.streamlit.app/" target="_blank" rel="noopener" data-sfx="click" data-sfx-hover><span class="mono">04</span><b>LIVE DEMO</b><small>fraud-check.streamlit.app</small><i>↗</i></a>
+      <p class="desc">An event-driven pipeline that scores transactions in real time. While building it I found and fixed concept drift and label leakage that would have made offline metrics look far better than they really were.</p>
+      <div class="btns">
+        <a class="btn fill" data-magnetic href="https://fraud-check.streamlit.app" target="_blank" rel="noopener">Live demo ↗</a>
+        <a class="btn" data-magnetic href="https://github.com/Ankush-Manhas840/fraud-detection-realtime" target="_blank" rel="noopener">Source ↗</a>
       </div>
     </div>
-  </section>
+    <div class="vis">
+      <div class="frame-wrap"><a class="frame dark" href="https://fraud-check.streamlit.app" target="_blank" rel="noopener" data-cursor="Live" style="display:block;text-decoration:none">
+        <span class="tag mono" data-scramble>Fig. 03.1 — Transaction stream</span>
+        <span class="tag2 mono" style="color:var(--accent)">● Flagged <span id="flagCount">0000</span></span>
+        <svg viewBox="0 0 800 550" id="streamViz" aria-label="Animated stream of transactions with flagged outliers"></svg>
+        <span class="glare"></span>
+      </a></div>
+      <div class="minis">
+        <div class="mini"><span class="mono">Volume</span><b><span data-count="24.4" data-dec="1">0</span>M</b><span>transactions</span></div>
+        <div class="mini"><span class="mono">Pipeline</span><b>Kafka → Redis</b><span>→ FastAPI scoring</span></div>
+        <div class="mini"><span class="mono">Caught</span><b>Drift + Leakage</b><span>before they skewed results</span></div>
+      </div>
+    </div>
+  </article>
 
-  <div class="credits mono">Music by Alejandro Magaña (A. M.) and sound effects from Mixkit · Designed and built by Ankush Manhas</div>
+  <!-- 02 FinSight -->
+  <article class="work flip draw">
+    <div class="meta">
+      <span class="idx">02</span>
+      <h3 class="split">FinSight</h3>
+      <p class="sub">A RAG agent that reads Indian annual reports.</p>
+      <div class="spec">
+        <div><span class="k mono">Type</span><span>LLM agent / RAG</span></div>
+        <div><span class="k mono">Stack</span><span>LangChain · LangGraph · Gemini</span></div>
+        <div><span class="k mono">Eval</span><span>24-value hand-verified answer key</span></div>
+      </div>
+      <p class="desc">An agent that answers financial questions from long annual reports. I checked its accuracy against an answer key of 24 values that I verified by hand, so the scores are measured, not just "the output looks right".</p>
+      <div class="btns"><a class="btn" data-magnetic href="https://github.com/Ankush-Manhas840" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="vis">
+      <div class="frame-wrap"><div class="frame blue" data-cursor="Explore">
+        <span class="tag mono" data-scramble>Fig. 03.2 — Agent graph</span>
+        <span class="tag2 mono">Retrieve → Reason → Verify</span>
+        <svg viewBox="0 0 800 550" id="ragViz" aria-hidden="true">
+          <g font-family="Anton" font-size="120" fill="#F1EDE4" opacity=".12"><text class="bigword" x="40" y="520">RAG</text></g>
+          <g stroke="#F1EDE4" stroke-width="1.5" fill="none" opacity=".85" class="edges">
+            <path d="M140 275 C 260 140, 320 140, 400 275"/><path d="M140 275 C 260 410, 320 410, 400 275"/>
+            <path d="M400 275 L 560 160"/><path d="M400 275 L 560 390"/><path d="M560 160 L 680 275"/><path d="M560 390 L 680 275"/>
+          </g>
+          <path class="dash" d="M400 275 L 680 275" stroke="#F1EDE4" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
+          <path id="route1" d="M140 275 C 260 140, 320 140, 400 275 L 560 160 L 680 275" fill="none" stroke="none"/>
+          <path id="route2" d="M140 275 C 260 410, 320 410, 400 275 L 560 390 L 680 275" fill="none" stroke="none"/>
+          <circle class="ripple" cx="680" cy="275" r="46" fill="none" stroke="#FF4A1C" stroke-width="2" opacity="0"/>
+          <g font-family="JetBrains Mono" font-size="13" fill="#F1EDE4" text-anchor="middle">
+            <g class="node"><circle cx="140" cy="275" r="46" fill="#F1EDE4"/><text x="140" y="280" fill="#2D3BFF">QUERY</text></g>
+            <g class="node"><rect x="330" y="235" width="140" height="80" fill="#2D3BFF" stroke="#F1EDE4" stroke-width="1.5"/><text x="400" y="280">RETRIEVE</text></g>
+            <g class="node"><rect x="500" y="125" width="120" height="70" fill="#2D3BFF" stroke="#F1EDE4" stroke-width="1.5"/><text x="560" y="165">REPORTS</text></g>
+            <g class="node"><rect x="500" y="355" width="120" height="70" fill="#2D3BFF" stroke="#F1EDE4" stroke-width="1.5"/><text x="560" y="395">GEMINI</text></g>
+            <g class="node answer"><circle cx="680" cy="275" r="46" fill="#FF4A1C"/><text x="680" y="280">ANSWER</text></g>
+          </g>
+          <circle class="pulse p1" r="6" fill="#F1EDE4"/><circle class="pulse p2" r="6" fill="#FF4A1C"/>
+        </svg>
+        <span class="glare"></span>
+      </div></div>
+    </div>
+  </article>
+
+  <!-- 03 Crop -->
+  <article class="work draw">
+    <div class="meta">
+      <span class="idx">03</span>
+      <h3 class="split">Crop Yield Prediction</h3>
+      <p class="sub">Predicting harvests from field conditions.</p>
+      <div class="spec">
+        <div><span class="k mono">Type</span><span>Regression · Web app</span></div>
+        <div><span class="k mono">Stack</span><span>Python · scikit-learn</span></div>
+        <div><span class="k mono">Status</span><span>Deployed</span></div>
+      </div>
+      <p class="desc">A deployed model that estimates crop yield from agricultural and climate features, with a simple interface anyone can use.</p>
+      <div class="btns"><a class="btn" data-magnetic href="https://github.com/Ankush-Manhas840" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="vis">
+      <div class="frame-wrap"><div class="frame" data-cursor="Grow">
+        <span class="tag mono" data-scramble>Fig. 03.3 — Field rows</span>
+        <svg viewBox="0 0 800 550" id="cropViz" aria-hidden="true"></svg>
+        <span class="glare"></span>
+      </div></div>
+    </div>
+  </article>
+
+  <!-- 04 Car -->
+  <article class="work flip">
+    <div class="meta">
+      <span class="idx">04</span>
+      <h3 class="split">Used-Car Price Prediction</h3>
+      <p class="sub">A fair price, estimated from the spec sheet.</p>
+      <div class="spec">
+        <div><span class="k mono">Type</span><span>Regression · Web app</span></div>
+        <div><span class="k mono">Stack</span><span>Python · scikit-learn</span></div>
+        <div><span class="k mono">Status</span><span>Deployed</span></div>
+      </div>
+      <p class="desc">A deployed model that estimates resale value from a car's age, mileage, fuel type and other specs.</p>
+      <div class="btns"><a class="btn" data-magnetic href="https://github.com/Ankush-Manhas840" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="vis">
+      <div class="frame-wrap"><div class="frame orange" data-cursor="Drive">
+        <span class="tag mono" data-scramble>Fig. 03.4 — Depreciation curve</span>
+        <svg viewBox="0 0 800 550" id="carViz" aria-hidden="true">
+          <g stroke="#F1EDE4" stroke-opacity=".3" class="grid">
+            <line x1="80" y1="110" x2="740" y2="110"/><line x1="80" y1="220" x2="740" y2="220"/><line x1="80" y1="330" x2="740" y2="330"/><line x1="80" y1="440" x2="740" y2="440"/>
+          </g>
+          <path id="carCurve" d="M80 110 C 200 250, 330 330, 460 375 S 660 425, 740 432" stroke="#141414" stroke-width="5" fill="none"/>
+          <g fill="#F1EDE4">
+            <circle class="pt" cx="140" cy="175" r="7"/><circle class="pt" cx="210" cy="240" r="7"/><circle class="pt" cx="260" cy="262" r="7"/><circle class="pt" cx="320" cy="310" r="7"/><circle class="pt" cx="380" cy="330" r="7"/>
+            <circle class="pt" cx="430" cy="380" r="7"/><circle class="pt" cx="500" cy="372" r="7"/><circle class="pt" cx="560" cy="410" r="7"/><circle class="pt" cx="620" cy="400" r="7"/><circle class="pt" cx="690" cy="436" r="7"/>
+          </g>
+          <g class="marker"><circle r="20" fill="#141414"/><text y="6" text-anchor="middle" font-family="Anton" font-size="18" fill="#F1EDE4">₹</text></g>
+          <g font-family="JetBrains Mono" font-size="13" fill="#F1EDE4"><text x="80" y="480">NEW</text><text x="690" y="480">10 YRS</text><text x="20" y="115">₹₹₹</text><text x="30" y="445">₹</text></g>
+        </svg>
+        <span class="glare"></span>
+      </div></div>
+    </div>
+  </article>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sh draw"><span class="num">04</span><h2>Skills &amp; tools</h2><span class="mono" data-scramble>Toolkit</span></div>
+  <div class="skills">
+    <div class="skill"><span class="mono">A —</span><h4>Languages</h4><ul><li>Python</li><li>SQL</li></ul></div>
+    <div class="skill"><span class="mono">B —</span><h4>ML &amp; AI</h4><ul><li>scikit-learn</li><li>LangChain · LangGraph</li><li>Gemini API</li><li>RAG &amp; LLM evaluation</li><li>Drift &amp; leakage checks</li></ul></div>
+    <div class="skill"><span class="mono">C —</span><h4>Systems</h4><ul><li>Kafka</li><li>Redis</li><li>FastAPI</li><li>Docker</li><li>Streamlit</li></ul></div>
+    <div class="skill"><span class="mono">D —</span><h4>Scientific</h4><ul><li>NumPy · SciPy</li><li>Nonlinear least squares</li><li>FEniCSx (FEM)</li><li>Astropy</li></ul></div>
+  </div>
+</section>
 </main>
 
-<!-- ============ RADIO + CONTROLS ============ -->
-<footer class="dock" id="dock">
-  <div class="radio cut" id="radio">
-    <canvas id="eq" width="120" height="34" aria-hidden="true"></canvas>
-    <div class="radio-info">
-      <div class="radio-station mono"><span id="stFreq">89.7</span> <b id="stName">NEON RAIN</b></div>
-      <div class="radio-track" id="stTrack">Cyberpunk City · A. M.</div>
-    </div>
-    <div class="radio-btns">
-      <button class="icon-btn" id="rPrev" aria-label="Previous station" data-sfx-hover>◀</button>
-      <button class="icon-btn play" id="rPlay" aria-label="Play or pause music" data-sfx-hover>❚❚</button>
-      <button class="icon-btn" id="rNext" aria-label="Next station" data-sfx-hover>▶</button>
-    </div>
-    <input type="range" id="rVol" min="0" max="100" value="55" aria-label="Music volume">
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="mono" data-scramble>05 — Contact</div>
+  <h2>Let's <em>build</em><br>something.</h2>
+  <a class="mail" data-magnetic href="mailto:ankushmanhas10736@gmail.com">ankushmanhas10736@gmail.com</a>
+  <div class="clinks">
+    <a href="https://linkedin.com/in/ankush-manhas840" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+    <a href="https://github.com/Ankush-Manhas840" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+    <a href="#top">Top <span>↑</span></a>
   </div>
-  <div class="toggles">
-    <button class="tog on" id="tSfx" aria-pressed="true" data-sfx-hover>SFX</button>
-    <button class="tog on" id="tRain" aria-pressed="true" data-sfx-hover>RAIN</button>
-    <button class="tog" id="tMute" aria-pressed="false" data-sfx-hover>MUTE <small>M</small></button>
-  </div>
-  <div class="keys mono">
-    <span><kbd>Q</kbd><kbd>E</kbd> switch</span>
-    <span><kbd>1</kbd>–<kbd>5</kbd> jump</span>
-    <span><kbd>R</kbd> station</span>
-  </div>
-</footer>
+  <footer class="mono"><span>© 2026 Ankush Manhas</span><span>Portfolio Vol. 01</span><span>Designed &amp; built in Punjab</span></footer>
+</section>
 
-
-<script src="city.js"></script>
-<script src="core.js"></script>
-<script src="app.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script src="js/ScrambleTextPlugin.min.js"></script>
+<script src="js/MotionPathPlugin.min.js"></script>
+<script src="js/CustomEase.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

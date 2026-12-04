@@ -6,8 +6,8 @@
 (function () {
   'use strict';
   var THEMES = [
-    { id: 'editorial', name: 'Editorial', line: 'Paper, ink and print-style motion', href: 'editorial.html', bg: '#F1EDE4', fg: '#141414', ac: '#FF4A1C', here: true },
-    { id: 'neon', name: 'Neon Rain', line: 'Red HUD, a rainy city, music and sound', href: 'index.html', bg: '#0E0E17', fg: '#F3EFEF', ac: '#F75049' },
+    { id: 'editorial', name: 'Editorial', line: 'Paper, ink and print-style motion', href: 'index.html', bg: '#F1EDE4', fg: '#141414', ac: '#FF4A1C', here: true },
+    { id: 'neon', name: 'Neon Rain', line: 'Red HUD, a rainy city, music and sound', href: 'neon.html', bg: '#0E0E17', fg: '#F3EFEF', ac: '#F75049' },
     { id: 'pro', name: 'Professional', line: 'Ivory, ink and a gold-lit opening', href: 'pro.html', bg: '#f6f5f1', fg: '#16181d', ac: '#c9a96e' },
     { id: 'cyber', name: 'Cyberpunk', line: 'Loud yellow, glitch and tape noise', href: 'cyber.html', bg: '#fcee0a', fg: '#000000', ac: '#ff003c' },
     { id: 'omen', name: 'Shadow', line: 'Violet smoke and a hooded phantom', href: 'omen.html', bg: '#0e0a1b', fg: '#eeebf7', ac: '#7b5cff' },
